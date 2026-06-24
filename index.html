@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Til dig</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN SIDE -->
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-icon">🌻</div>
+      <h1>Velkommen</h1>
+      <p>Indtast koden for at komme ind</p>
+      <input type="password" id="password-input" placeholder="Adgangskode..." />
+      <button onclick="checkPassword()">Kom ind</button>
+      <p id="login-error" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- HOVED-SIDE -->
+  <div id="main-page" class="hidden">
+
+    <div class="content">
+
+      <!-- DATO SEKTION -->
+      <div class="date-section">
+        <div class="weekday" id="weekday"></div>
+        <div class="date" id="date"></div>
+      </div>
+
+      <!-- HILSEN SEKTION -->
+      <div class="greeting-section">
+        <div class="greeting-label">En hilsen til dig</div>
+        <div class="greeting-box">
+          <div class="quote-mark">"</div>
+          <p class="greeting-text" id="greeting-text"></p>
+          <p class="greeting-from" id="greeting-from"></p>
+        </div>
+        <div class="greeting-nav">
+          <button class="nav-btn" onclick="prevGreeting()">←</button>
+          <span class="greeting-counter" id="greeting-counter"></span>
+          <button class="nav-btn" onclick="nextGreeting()">→</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MUSIK AFSPILLER (skjult men funktionel) -->
+    <audio id="bg-music" loop>
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Musik-knap nederst -->
+    <div class="music-bar">
+      <button class="music-btn" id="music-btn" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span> <span id="music-label">Spiller musik...</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
